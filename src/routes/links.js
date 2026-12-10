@@ -69,7 +69,7 @@ router.post('/', authMiddleware, async (req, res) => {
 });
 
 // Public: track click and redirect
-router.get('/r/:code', async (req, res) => {
+router.get('/:code', async (req, res) => {
   try {
     const db = getDatabase();
     const link = await db.collection('affiliate_links').findOne({ code: req.params.code });
