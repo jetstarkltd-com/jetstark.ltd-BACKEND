@@ -4,7 +4,7 @@ let client;
 let database;
 
 export async function connectToDatabase() {
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/jetbrack';
+  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/jetstark';
   client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
   await client.connect();
   database = client.db(process.env.MONGODB_DB || undefined);

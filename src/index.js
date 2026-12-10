@@ -27,7 +27,7 @@ app.use((req, _res, next) => {
 });
 
 // Health check
-app.get('/api/health', (_req, res) => {
+app.get(['/health', '/api/health'], (_req, res) => {
   res.status(databaseReady ? 200 : 503).json({
     status: databaseReady ? 'ok' : 'degraded',
     database: databaseReady ? 'connected' : 'disconnected',
